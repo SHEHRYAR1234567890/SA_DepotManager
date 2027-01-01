@@ -46,8 +46,31 @@ public final class DataLoader {
      *                                    fields, or holds invalid parcel data
      */
     public static List<Parcel> loadParcels(String filePath) throws IOException, InvalidParcelDataException {
-        // TODO: implement this method as described in the Javadoc above.
-        return null; // placeholder so that the class compiles: replace it
+        List<Parcel> parcels = new ArrayList<>();
+        try (BufferedReader reader = new BufferedReader(new FileReader(filePath))) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                line = line.trim();
+                if (line.isEmpty() || line.startsWith("#")) {
+                    continue;
+                }
+                String[] parts = line.split(",", -1);
+                if (parts.length != 6) {
+                    throw new InvalidParcelDataException("Expected 6 fields: " + line);
+                }
+                try {
+                    parcels.add(new Parcel(parts[0].trim(),
+                            Double.parseDouble(parts[1].trim()),
+                            Double.parseDouble(parts[2].trim()),
+                            Double.parseDouble(parts[3].trim()),
+                            Double.parseDouble(parts[4].trim()),
+                            Integer.parseInt(parts[5].trim())));
+                } catch (NumberFormatException e) {
+                    throw new InvalidParcelDataException("Invalid number: " + line);
+                }
+            }
+        }
+        return parcels;
     }
 
     /**
@@ -60,7 +83,24 @@ public final class DataLoader {
      *                     three fields
      */
     public static List<Customer> loadCustomers(String filePath) throws IOException {
-        // TODO: implement this method as described in the Javadoc above.
-        return null; // placeholder so that the class compiles: replace it
+        List<Customer> customers = new ArrayList<>();
+        try (BufferedReader reader = new BufferedReader(new FileReader(filePath))) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                line = line.trim();
+                if (line.isEmpty() || line.startsWith("#")) {
+                    continue;
+                }
+                String[] parts = line.split(",", -1);
+                if (parts.length != 3) {
+                    throw new IOException("Bad customer line: " + line);
+                }
+                customers.add(new Customer(
+                        Integer.parseInt(parts[0].trim()),
+                        parts[1].trim(),
+                        parts[2].trim()));
+            }
+        }
+        return customers;
     }
 }
