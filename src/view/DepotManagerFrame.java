@@ -33,7 +33,21 @@ public class DepotManagerFrame extends JFrame implements DepotController.DepotLi
      * @param controller the application's controller
      */
     public DepotManagerFrame(DepotController controller) {
-        // TODO: implement this constructor as described in the Javadoc above.
+        super(".: Parcel Collection Depot :. .: Mir Shehryar Ali :. .: 26005125 :.");
+        this.controller = controller;
+        controller.addListener(this);
+
+        JPanel centre = new JPanel(new GridLayout(1, 3, 8, 8));
+        centre.add(parcelListPanel);
+        centre.add(customerQueuePanel);
+        centre.add(processingPanel);
+        add(centre, BorderLayout.CENTER);
+        add(new ControlPanel(controller, processingPanel), BorderLayout.SOUTH);
+
+        onDepotUpdated();
+        setSize(900, 450);
+        setLocationRelativeTo(null);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
     }
 
     /**
@@ -42,6 +56,7 @@ public class DepotManagerFrame extends JFrame implements DepotController.DepotLi
      */
     @Override
     public void onDepotUpdated() {
-        // TODO: implement this method as described in the Javadoc above.
+        parcelListPanel.refresh(controller.getParcelMap());
+        customerQueuePanel.refresh(controller.getCustomerQueue());
     }
 }
