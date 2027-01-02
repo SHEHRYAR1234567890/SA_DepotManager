@@ -58,36 +58,52 @@ public final class ReportWriter {
 
         try (PrintWriter out = new PrintWriter(new OutputStreamWriter(
                 new FileOutputStream(filePath), StandardCharsets.UTF_8))) {
-            out.println("=== END OF DAY REPORT ===");
-
-            out.println("COLLECTED PARCELS:");
+            out.println("=================================");
+            out.println(".::     DEPOT MANAGER APP     ::.");
+            out.println("=================================");
+            out.println("===     END OF DAY REPORT     ===");
+            out.println("=================================");
+            out.println();
+            out.println("_________________________________");
+            out.println(".:      COLLECTED PARCELS      :.");
+            out.println("=================================");
+            out.println();
             for (Parcel p : all) {
                 if (p.isCollected()) {
                     double fee = worker.calculateFee(p);
                     totalFees += fee;
-                    out.println(p.getId() + ", fee \u00a3" + fee);
+                    out.println(p.getId() + "\tfee \u00a3" + String.format("%.2f", fee));
                 }
             }
             if (collectedCount == 0) {
                 out.println("(none)");
             }
-
-            out.println("UNCOLLECTED PARCELS:");
+            out.println();
+            out.println("_________________________________");
+            out.println(".:     UNCOLLECTED PARCELS     :.");
+            out.println("=================================");
+            out.println();
             for (Parcel p : uncollected) {
-                out.println(p.getId() + ", weight " + p.getWeight()
-                        + ", dimensions " + p.getLength() + " x " + p.getWidth() + " x " + p.getHeight()
-                        + ", days in depot " + p.getDaysInDepot());
+                out.println(".: " + p.getId());
+                out.println("  weight \t\t" + p.getWeight());
+                out.println("  dimensions \t" + p.getLength() + "x" + p.getWidth() + "x" + p.getHeight());
+                out.println("  days in depot \t" + p.getDaysInDepot());
+                out.println();
             }
             if (uncollected.isEmpty()) {
                 out.println("(none)");
             }
-
-            out.println("SUMMARY:");
-            out.println("Total parcels: " + all.size());
-            out.println("Collected: " + collectedCount);
-            out.println("Uncollected: " + uncollected.size());
-            out.println("Total fees collected: \u00a3" + Math.round(totalFees * 100.0) / 100.0);
-
+            out.println();
+            out.println("_________________________________");
+            out.println(".:           SUMMARY           :.");
+            out.println("=================================");
+            out.println();
+            out.println(".:        Total parcels: " + all.size());
+            out.println(".:            Collected: " + collectedCount);
+            out.println(".:          Uncollected: " + uncollected.size());
+            out.println(".: Total fees collected: \u00a3" + String.format("%.2f", totalFees));
+            out.println();
+            out.println("* ============= * ============= *");
             if (out.checkError()) {
                 throw new IOException("Could not write report to " + filePath);
             }
